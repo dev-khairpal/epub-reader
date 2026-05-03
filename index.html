@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal EPUB Reader</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Draggable Titlebar -->
+    <div class="titlebar">
+        <div class="titlebar-drag-region"></div>
+        <div class="titlebar-title" id="book-title">Minimal Reader</div>
+        <div class="titlebar-controls-custom">
+            <button id="btn-zoom-out" class="icon-btn" title="Decrease Font Size">
+                <i class="ri-zoom-out-line"></i>
+            </button>
+            <button id="btn-zoom-in" class="icon-btn" title="Increase Font Size">
+                <i class="ri-zoom-in-line"></i>
+            </button>
+            <button id="btn-theme" class="icon-btn" title="Toggle Light/Dark Mode">
+                <i class="ri-moon-line"></i>
+            </button>
+            <button id="btn-open" class="icon-btn" title="Open EPUB">
+                <i class="ri-folder-open-line"></i>
+            </button>
+            <button id="btn-toc" class="icon-btn" title="Table of Contents">
+                <i class="ri-list-check-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar for TOC -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Contents</h3>
+                <button id="btn-close-sidebar" class="icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <ul id="toc-list" class="toc-list"></ul>
+        </aside>
+
+        <!-- Main reading area -->
+        <main class="reader-area">
+            <div class="paper-container" id="paper-container">
+                <div id="viewer" class="viewer"></div>
+            </div>
+            
+            <div class="empty-state" id="empty-state">
+                <div class="empty-state-content">
+                    <i class="ri-book-open-line"></i>
+                    <h2>No Book Opened</h2>
+                    <p>Open an EPUB file to start reading</p>
+                    <button class="primary-btn" id="btn-open-large">Select Book</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Progress overlay -->
+    <div class="progress-bar-container" id="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+        <span class="progress-text" id="progress-text"></span>
+    </div>
+
+    <!-- Scripts -->
+    <!-- We load epub.js from node_modules or cdn. Since we installed it via npm, we can require it in renderer. -->
+    <script src="renderer.js"></script>
+</body>
+</html>
